@@ -1,0 +1,33 @@
+ 
+body {
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.88),
+            rgba(255,255,255,0.88)
+        ),
+        url("../images/background2.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+
+
+.navbar-brand{
+    font-weight:bold;
+}
+
+.table{
+    border-radius:10px;
+}
+
+.card{
+    border:none;
+    border-radius:10px;
+}
+
+.btn{
+    border-radius:8px;
+}

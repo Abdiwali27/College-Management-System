@@ -1,0 +1,405 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h1 class="fw-bold mb-1">
+        📊 Reports
+    </h1>
+
+    <p class="text-muted mb-0">
+        Generate and download system reports
+    </p>
+
+</div>
+
+
+<div class="row g-4">
+
+
+    <!-- ===================================================== -->
+    <!-- STUDENT REPORT -->
+    <!-- ===================================================== -->
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-1 mb-3">
+                    👨‍🎓
+                </div>
+
+                <h5 class="fw-bold">
+                    Student Report
+                </h5>
+
+                <p class="text-muted">
+                    View all students and export student information.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a
+                        href="{% url 'student_report' %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        👁 View
+                    </a>
+
+                    <a
+                        href="{% url 'student_report_pdf' %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        📄 PDF
+                    </a>
+
+                    <a
+                        href="{% url 'student_report_excel' %}"
+                        class="btn btn-success btn-sm"
+                    >
+                        📊 Excel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- TEACHER REPORT -->
+    <!-- ===================================================== -->
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-1 mb-3">
+                    👨‍🏫
+                </div>
+
+                <h5 class="fw-bold">
+                    Teacher Report
+                </h5>
+
+                <p class="text-muted">
+                    View all teachers and export teacher information.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a
+                        href="{% url 'teacher_report' %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        👁 View
+                    </a>
+
+                    <a
+                        href="{% url 'teacher_report_pdf' %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        📄 PDF
+                    </a>
+
+                    <a
+                        href="{% url 'teacher_report_excel' %}"
+                        class="btn btn-success btn-sm"
+                    >
+                        📊 Excel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- COURSE REPORT -->
+    <!-- ===================================================== -->
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-1 mb-3">
+                    📚
+                </div>
+
+                <h5 class="fw-bold">
+                    Course Report
+                </h5>
+
+                <p class="text-muted">
+                    View all courses and export course information.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a
+                        href="{% url 'course_report' %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        👁 View
+                    </a>
+
+                    <a
+                        href="{% url 'course_report_pdf' %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        📄 PDF
+                    </a>
+
+                    <a
+                        href="{% url 'course_report_excel' %}"
+                        class="btn btn-success btn-sm"
+                    >
+                        📊 Excel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- EXAM & RESULTS REPORT -->
+    <!-- ===================================================== -->
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-1 mb-3">
+                    📝
+                </div>
+
+                <h5 class="fw-bold">
+                    Exam & Results
+                </h5>
+
+                <p class="text-muted">
+                    Generate examination and result reports.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a
+                        href="{% url 'exam_report' %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        👁 View
+                    </a>
+
+                    <a
+                        href="{% url 'exam_report_pdf' %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        📄 PDF
+                    </a>
+
+                    <a
+                        href="{% url 'exam_report_excel' %}"
+                        class="btn btn-success btn-sm"
+                    >
+                        📊 Excel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- STUDENT PAYMENTS REPORT -->
+    <!-- ===================================================== -->
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-1 mb-3">
+                    💳
+                </div>
+
+                <h5 class="fw-bold">
+                    Student Payments
+                </h5>
+
+                <p class="text-muted">
+                    Generate student payment reports.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a
+                        href="{% url 'payment_report' %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        👁 View
+                    </a>
+
+                    <a
+                        href="{% url 'payment_report_pdf' %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        📄 PDF
+                    </a>
+
+                    <a
+                        href="{% url 'payment_report_excel' %}"
+                        class="btn btn-success btn-sm"
+                    >
+                        📊 Excel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- TEACHER SALARY REPORT -->
+    <!-- ===================================================== -->
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-1 mb-3">
+                    💰
+                </div>
+
+                <h5 class="fw-bold">
+                    Teacher Salaries
+                </h5>
+
+                <p class="text-muted">
+                    Generate teacher salary reports.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a
+                        href="{% url 'salary_report' %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        👁 View
+                    </a>
+
+                    <a
+                        href="{% url 'salary_report_pdf' %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        📄 PDF
+                    </a>
+
+                    <a
+                        href="{% url 'salary_report_excel' %}"
+                        class="btn btn-success btn-sm"
+                    >
+                        📊 Excel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- USER REPORT -->
+    <!-- ===================================================== -->
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-1 mb-3">
+                    👥
+                </div>
+
+                <h5 class="fw-bold">
+                    User Management Report
+                </h5>
+
+                <p class="text-muted">
+                    Generate system user reports.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a
+                        href="{% url 'user_report' %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        👁 View
+                    </a>
+
+                    <a
+                        href="{% url 'user_report_pdf' %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        📄 PDF
+                    </a>
+
+                    <a
+                        href="{% url 'user_report_excel' %}"
+                        class="btn btn-success btn-sm"
+                    >
+                        📊 Excel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div class="text-light">
+            <h1 class="fw-bold">
+                Teacher Details
+            </h1>
+
+            <p>
+                View complete information about this teacher.
+            </p>
+        </div>
+
+        <a href="{% url 'teacher_list' %}"
+           class="btn btn-secondary">
+            ← Back to Teachers
+        </a>
+
+    </div>
+
+
+    <!-- Teacher Card -->
+    <div class="card shadow border-0">
+
+        <div class="card-body p-5">
+
+            <div class="row">
+
+                <!-- Teacher Icon -->
+                <div class="col-md-3 text-center">
+
+                    <div class="fs-1 mb-3">
+                        👨‍🏫
+                    </div>
+
+                    <h4 class="fw-bold">
+                        {{ teacher.name }}
+                    </h4>
+
+                </div>
+
+
+                <!-- Teacher Information -->
+                <div class="col-md-9">
+
+                    <h3 class="fw-bold mb-4">
+                        Teacher Information
+                    </h3>
+
+
+                    <!-- ID -->
+                    <div class="mb-3">
+
+                        <strong>
+                            ID:
+                        </strong>
+
+                        <span>
+                            {{ teacher.id }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Name -->
+                    <div class="mb-3">
+
+                        <strong>
+                            Name:
+                        </strong>
+
+                        <span>
+                            {{ teacher.name }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Subject -->
+                    <div class="mb-3">
+
+                        <strong>
+                            Subject:
+                        </strong>
+
+                        <span>
+                            {{ teacher.subject }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Salary -->
+                    <div class="mb-4">
+
+                        <strong>
+                            Salary:
+                        </strong>
+
+                        <span>
+                            ${{ teacher.salary }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Actions -->
+                    <div>
+
+                        <a href="#"
+                           class="btn btn-warning">
+                            Edit Teacher
+                        </a>
+
+                        <a href="{% url 'teacher_list' %}"
+                           class="btn btn-secondary">
+                            Back
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

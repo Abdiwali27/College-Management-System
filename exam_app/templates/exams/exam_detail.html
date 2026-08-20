@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}
+Exam Result
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================= -->
+<!-- HEADER -->
+<!-- ========================= -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold mb-1">
+            📝 Exam Result
+        </h1>
+
+        <p class="text-muted mb-0">
+            Student examination result
+        </p>
+
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'exam_list' %}"
+            class="btn btn-secondary"
+        >
+            ← Back
+        </a>
+
+        <a
+            href="{% url 'exam_edit' result.pk %}"
+            class="btn btn-warning"
+        >
+            ✏️ Edit
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- RESULT CARD -->
+<!-- ========================= -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+        <!-- STUDENT -->
+
+        <div class="mb-4">
+
+            <h5 class="text-muted mb-1">
+                Student
+            </h5>
+
+            <h3 class="fw-bold">
+                👨‍🎓 {{ result.student.name }}
+            </h3>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="row g-4">
+
+            <!-- EXAM -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Exam
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ result.exam.name }}
+                </h5>
+
+            </div>
+
+
+            <!-- COURSE -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Course
+                </p>
+
+                <h5 class="fw-bold">
+                    📚 {{ result.exam.course }}
+                </h5>
+
+            </div>
+
+
+            <!-- EXAM DATE -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Exam Date
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ result.exam.exam_date|date:"F d, Y" }}
+                </h5>
+
+            </div>
+
+
+            <!-- TOTAL MARKS -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Total Marks
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ result.exam.total_marks }}
+                </h5>
+
+            </div>
+
+
+            <!-- MARKS OBTAINED -->
+
+            <div class="col-md-4">
+
+                <div class="p-3 bg-light rounded">
+
+                    <p class="text-muted mb-1">
+                        Marks Obtained
+                    </p>
+
+                    <h3 class="fw-bold text-primary mb-0">
+                        {{ result.marks_obtained }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERCENTAGE -->
+
+            <div class="col-md-4">
+
+                <div class="p-3 bg-light rounded">
+
+                    <p class="text-muted mb-1">
+                        Percentage
+                    </p>
+
+                    <h3 class="fw-bold text-success mb-0">
+                        {{ result.percentage }}%
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRADE -->
+
+            <div class="col-md-4">
+
+                <div class="p-3 bg-light rounded">
+
+                    <p class="text-muted mb-1">
+                        Grade
+                    </p>
+
+                    <h3 class="fw-bold mb-0">
+
+                        {% if result.grade == "A" %}
+
+                            <span class="text-success">
+                                A
+                            </span>
+
+                        {% elif result.grade == "B" %}
+
+                            <span class="text-primary">
+                                B
+                            </span>
+
+                        {% elif result.grade == "C" %}
+
+                            <span class="text-warning">
+                                C
+                            </span>
+
+                        {% elif result.grade == "D" %}
+
+                            <span class="text-secondary">
+                                D
+                            </span>
+
+                        {% else %}
+
+                            <span class="text-danger">
+                                F
+                            </span>
+
+                        {% endif %}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- DELETE -->
+<!-- ========================= -->
+
+<div class="mt-4">
+
+    <a
+        href="{% url 'exam_delete' result.pk %}"
+        class="btn btn-outline-danger"
+    >
+        🗑 Delete Exam Result
+    </a>
+
+</div>
+
+{% endblock %}

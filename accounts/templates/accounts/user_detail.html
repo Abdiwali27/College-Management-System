@@ -1,0 +1,404 @@
+{% extends "base.html" %}
+
+{% block title %}
+User Details
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold mb-1">
+            👤 User Details
+        </h1>
+
+        <p class="text-muted mb-0">
+            View user information and permissions
+        </p>
+
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'user_list' %}"
+            class="btn btn-secondary"
+        >
+            ← Back
+        </a>
+
+        <a
+            href="{% url 'user_edit' user_obj.pk %}"
+            class="btn btn-warning"
+        >
+            ✏️ Edit
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <p class="text-muted mb-1">
+                    Username
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ user_obj.username }}
+                </h5>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <p class="text-muted mb-1">
+                    Full Name
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ user_obj.first_name }}
+                    {{ user_obj.last_name }}
+                </h5>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <p class="text-muted mb-1">
+                    Role
+                </p>
+
+                {% if user_obj.profile.role == "ADMIN" %}
+
+                    <span class="badge bg-danger fs-6">
+                        Admin
+                    </span>
+
+                {% elif user_obj.profile.role == "REGISTER" %}
+
+                    <span class="badge bg-primary fs-6">
+                        Register
+                    </span>
+
+                {% elif user_obj.profile.role == "CASHIER" %}
+
+                    <span class="badge bg-success fs-6">
+                        Cashier
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <p class="text-muted mb-1">
+                    Status
+                </p>
+
+                {% if user_obj.is_active %}
+
+                    <span class="badge bg-success">
+                        Active
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Inactive
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <p class="text-muted mb-1">
+                    Date Joined
+                </p>
+
+                <strong>
+                    {{ user_obj.date_joined|date:"M d, Y" }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================= -->
+<!-- PERMISSIONS -->
+<!-- ============================================= -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white">
+
+        <h4 class="fw-bold mb-0">
+            🔐 Permissions
+        </h4>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="row g-4">
+
+
+            <!-- STUDENTS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="border rounded p-3">
+
+                    <h5 class="fw-bold">
+                        🎓 Students
+                    </h5>
+
+                    <p>
+                        {% if user_obj.profile.students_view %}
+                            <span class="badge bg-success">View</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.students_add %}
+                            <span class="badge bg-primary">Add</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.students_edit %}
+                            <span class="badge bg-warning text-dark">Edit</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.students_delete %}
+                            <span class="badge bg-danger">Delete</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TEACHERS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="border rounded p-3">
+
+                    <h5 class="fw-bold">
+                        👨‍🏫 Teachers
+                    </h5>
+
+                    <p>
+                        {% if user_obj.profile.teachers_view %}
+                            <span class="badge bg-success">View</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.teachers_add %}
+                            <span class="badge bg-primary">Add</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.teachers_edit %}
+                            <span class="badge bg-warning text-dark">Edit</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.teachers_delete %}
+                            <span class="badge bg-danger">Delete</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- COURSES -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="border rounded p-3">
+
+                    <h5 class="fw-bold">
+                        📚 Courses
+                    </h5>
+
+                    <p>
+                        {% if user_obj.profile.courses_view %}
+                            <span class="badge bg-success">View</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.courses_add %}
+                            <span class="badge bg-primary">Add</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.courses_edit %}
+                            <span class="badge bg-warning text-dark">Edit</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.courses_delete %}
+                            <span class="badge bg-danger">Delete</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXAMS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="border rounded p-3">
+
+                    <h5 class="fw-bold">
+                        📝 Exams
+                    </h5>
+
+                    <p>
+                        {% if user_obj.profile.exams_view %}
+                            <span class="badge bg-success">View</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.exams_add %}
+                            <span class="badge bg-primary">Add</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.exams_edit %}
+                            <span class="badge bg-warning text-dark">Edit</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.exams_delete %}
+                            <span class="badge bg-danger">Delete</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENTS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="border rounded p-3">
+
+                    <h5 class="fw-bold">
+                        💰 Payments
+                    </h5>
+
+                    <p>
+                        {% if user_obj.profile.payments_view %}
+                            <span class="badge bg-success">View</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.payments_add %}
+                            <span class="badge bg-primary">Add</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.payments_edit %}
+                            <span class="badge bg-warning text-dark">Edit</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.payments_delete %}
+                            <span class="badge bg-danger">Delete</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SALARIES -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="border rounded p-3">
+
+                    <h5 class="fw-bold">
+                        💵 Salaries
+                    </h5>
+
+                    <p>
+                        {% if user_obj.profile.salaries_view %}
+                            <span class="badge bg-success">View</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.salaries_add %}
+                            <span class="badge bg-primary">Add</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.salaries_edit %}
+                            <span class="badge bg-warning text-dark">Edit</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.salaries_delete %}
+                            <span class="badge bg-danger">Delete</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- USER MANAGEMENT -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="border rounded p-3">
+
+                    <h5 class="fw-bold">
+                        👥 User Management
+                    </h5>
+
+                    <p>
+                        {% if user_obj.profile.users_view %}
+                            <span class="badge bg-success">View</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.users_add %}
+                            <span class="badge bg-primary">Add</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.users_edit %}
+                            <span class="badge bg-warning text-dark">Edit</span>
+                        {% endif %}
+
+                        {% if user_obj.profile.users_delete %}
+                            <span class="badge bg-danger">Delete</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}
+User Management Report
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h1 class="fw-bold mb-1">
+            👥 User Management Report
+        </h1>
+
+        <p class="text-muted mb-0">
+            View all system users and their roles.
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'user_report_pdf' %}"
+            class="btn btn-danger"
+        >
+            📄 PDF
+        </a>
+
+        <a
+            href="{% url 'user_report_excel' %}"
+            class="btn btn-success"
+        >
+            📊 Excel
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Username</th>
+
+                        <th>Name</th>
+
+                        <th>Role</th>
+
+                        <th>Status</th>
+
+                        <th>Date Joined</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ user.username }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ user.first_name }}
+                            {{ user.last_name }}
+                        </td>
+
+                         
+                        <td>
+
+                            {% if user.profile.role == "ADMIN" %}
+
+                                <span class="badge bg-danger">
+                                    Admin
+                                </span>
+
+                            {% elif user.profile.role == "REGISTER" %}
+
+                                <span class="badge bg-primary">
+                                    Register
+                                </span>
+
+                            {% elif user.profile.role == "CASHIER" %}
+
+                                <span class="badge bg-success">
+                                    Cashier
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+                                    No Profile
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if user.is_active %}
+
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ user.date_joined|date:"Y-m-d" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="text-center py-5 text-muted"
+                        >
+
+                            <div class="fs-1">
+                                👥
+                            </div>
+
+                            <h5>
+                                No Users Found
+                            </h5>
+
+                            <p class="mb-0">
+                                No system users have been created yet.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

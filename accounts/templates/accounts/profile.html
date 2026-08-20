@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold mb-1">
+            👤 My Profile
+        </h1>
+
+        <p class="text-muted mb-0">
+            View your account information
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- USER INFORMATION -->
+<!-- ========================================= -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5 class="mb-0">
+            👤 Account Information
+        </h5>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="row g-4">
+
+            <!-- USERNAME -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Username
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ user_obj.username }}
+                </h5>
+
+            </div>
+
+
+            <!-- FIRST NAME -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    First Name
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ user_obj.first_name|default:"Not provided" }}
+                </h5>
+
+            </div>
+
+
+            <!-- LAST NAME -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Last Name
+                </p>
+
+                <h5 class="fw-bold">
+                    {{ user_obj.last_name|default:"Not provided" }}
+                </h5>
+
+            </div>
+
+
+            <!-- ROLE -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Role
+                </p>
+
+                {% if user_obj.profile.role == "ADMIN" %}
+
+                    <span class="badge bg-danger fs-6">
+                        Admin
+                    </span>
+
+                {% elif user_obj.profile.role == "REGISTER" %}
+
+                    <span class="badge bg-primary fs-6">
+                        Register
+                    </span>
+
+                {% elif user_obj.profile.role == "CASHIER" %}
+
+                    <span class="badge bg-success fs-6">
+                        Cashier
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Status
+                </p>
+
+                {% if user_obj.is_active %}
+
+                    <span class="badge bg-success">
+                        Active
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Inactive
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DATE JOINED -->
+
+            <div class="col-md-6">
+
+                <p class="text-muted mb-1">
+                    Date Joined
+                </p>
+
+                <strong>
+                    {{ user_obj.date_joined|date:"M d, Y" }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- ACTIONS -->
+<!-- ========================================= -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white">
+
+        <h5 class="fw-bold mb-0">
+            ⚙️ Account Settings
+        </h5>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a
+                href="{% url 'profile_edit' %}"
+                class="btn btn-warning"
+            >
+                ✏️ Edit Profile
+            </a>
+
+
+            <a
+                href="{% url 'change_password' %}"
+                class="btn btn-dark"
+            >
+                🔐 Change Password
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

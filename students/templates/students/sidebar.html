@@ -1,0 +1,487 @@
+<!-- ===================================================== -->
+<!-- SIDEBAR -->
+<!-- ===================================================== -->
+
+<aside class="col-md-3 col-lg-2 bg-white border-end min-vh-100 p-3">
+
+    <!-- LOGO -->
+    <div class="mb-4">
+
+        <h4 class="fw-bold text-primary mb-1">
+            🎓 CollegeMS
+        </h4>
+
+        <small class="text-muted">
+            Management System
+        </small>
+
+    </div>
+
+
+    {% if user.is_authenticated %}
+
+    <!-- ================================================= -->
+    <!-- MAIN -->
+    <!-- ================================================= -->
+
+    <small class="text-muted fw-bold text-uppercase d-block mb-2">
+        Main
+    </small>
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="btn btn-outline-dark w-100 text-start mb-2"
+    >
+        📊
+        <span class="ms-2">
+            Dashboard
+        </span>
+    </a>
+
+
+    <!-- ================================================= -->
+    <!-- STUDENTS -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.students_view or request.user.profile.students_add %}
+
+    <small class="text-muted fw-bold text-uppercase d-block mt-4 mb-2">
+        Students
+    </small>
+
+    {% if request.user.profile.students_view %}
+
+    <a
+        href="{% url 'student_list' %}"
+        class="btn btn-outline-primary w-100 text-start mb-2"
+    >
+        👨‍🎓
+        <span class="ms-2">
+            Students
+        </span>
+    </a>
+
+    {% endif %}
+
+
+    {% if request.user.profile.students_add %}
+
+    <a
+        href="{% url 'student_add' %}"
+        class="btn btn-outline-success w-100 text-start mb-2"
+    >
+        ➕
+        <span class="ms-2">
+            Add Student
+        </span>
+    </a>
+
+    {% endif %}
+
+    {% endif %}
+
+    {% if request.user.profile.role == "ADMIN" or request.user.profile.students_view %}
+
+    <a
+        href="{% url 'student_report' %}"
+        class="nav-link"
+    >
+        📊 Student Report
+    </a>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- TEACHERS -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.teachers_view or request.user.profile.teachers_add %}
+
+    <small class="text-muted fw-bold text-uppercase d-block mt-4 mb-2">
+        Teachers
+    </small>
+
+    {% if request.user.profile.teachers_view %}
+
+    <a
+        href="{% url 'teacher_list' %}"
+        class="btn btn-outline-primary w-100 text-start mb-2"
+    >
+        👨‍🏫
+        <span class="ms-2">
+            Teachers
+        </span>
+    </a>
+
+    {% endif %}
+
+
+    {% if request.user.profile.teachers_add %}
+
+    <a
+        href="{% url 'teacher_add' %}"
+        class="btn btn-outline-success w-100 text-start mb-2"
+    >
+        ➕
+        <span class="ms-2">
+            Add Teacher
+        </span>
+    </a>
+
+    {% endif %}
+
+    {% endif %}
+    {% if request.user.profile.role == "ADMIN" or request.user.profile.teachers_view %}
+     <a
+        href="{% url 'teacher_report' %}"
+        class="nav-link"
+    >
+        📊 Teachers Report
+    </a>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- COURSES -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.courses_view or request.user.profile.courses_add %}
+
+    <small class="text-muted fw-bold text-uppercase d-block mt-4 mb-2">
+        Courses
+    </small>
+
+    {% if request.user.profile.courses_view %}
+
+    <a
+        href="{% url 'course_list' %}"
+        class="btn btn-outline-primary w-100 text-start mb-2"
+    >
+        📚
+        <span class="ms-2">
+            Courses
+        </span>
+    </a>
+
+    {% endif %}
+
+
+    {% if request.user.profile.courses_add %}
+
+    <a
+        href="{% url 'course_add' %}"
+        class="btn btn-outline-success w-100 text-start mb-2"
+    >
+        ➕
+        <span class="ms-2">
+            Add Course
+        </span>
+    </a>
+
+    {% endif %}
+
+    {% endif %}
+     {% if request.user.profile.role == "ADMIN" or request.user.profile.courses_view %}
+     <a
+        href="{% url 'course_report' %}"
+        class="nav-link"
+    >
+        📊 Courses Report
+    </a>
+
+    {% endif %}
+
+
+
+    <!-- ================================================= -->
+    <!-- EXAMS -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.exams_view or request.user.profile.exams_add %}
+
+    <small class="text-muted fw-bold text-uppercase d-block mt-4 mb-2">
+        Exams
+    </small>
+
+    {% if request.user.profile.exams_view %}
+
+    <a
+        href="{% url 'exam_list' %}"
+        class="btn btn-outline-primary w-100 text-start mb-2"
+    >
+        📝
+        <span class="ms-2">
+            Exams
+        </span>
+    </a>
+
+    {% endif %}
+
+
+    {% if request.user.profile.exams_add %}
+
+    <a
+        href="{% url 'exam_add' %}"
+        class="btn btn-outline-success w-100 text-start mb-2"
+    >
+        ➕
+        <span class="ms-2">
+            Add Exam
+        </span>
+    </a>
+
+    {% endif %}
+
+    {% endif %}
+     {% if request.user.profile.role == "ADMIN" or request.user.profile.exams_view %}
+     <a
+        href="{% url 'exam_report' %}"
+        class="nav-link"
+    >
+        📊 Exams Report
+    </a>
+
+    {% endif %}
+
+
+
+    <!-- ================================================= -->
+    <!-- STUDENT PAYMENTS -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.payments_view or request.user.profile.payments_add %}
+
+    <small class="text-muted fw-bold text-uppercase d-block mt-4 mb-2">
+        Student Payments
+    </small>
+
+
+    {% if request.user.profile.payments_view %}
+
+    <a
+        href="{% url 'payment_list' %}"
+        class="btn btn-outline-primary w-100 text-start mb-2"
+    >
+        💳
+        <span class="ms-2">
+            Payments
+        </span>
+    </a>
+
+
+    <a
+        href="{% url 'payment_balance' %}"
+        class="btn btn-outline-success w-100 text-start mb-2"
+    >
+        📊
+        <span class="ms-2">
+            Payment Balance
+        </span>
+    </a>
+
+
+    <a
+        href="{% url 'outstanding_fees' %}"
+        class="btn btn-outline-danger w-100 text-start mb-2"
+    >
+        🚨
+        <span class="ms-2">
+            Outstanding Fees
+        </span>
+    </a>
+
+
+     
+    {% endif %}
+
+
+    {% if request.user.profile.payments_add %}
+
+    <a
+        href="{% url 'payment_add' %}"
+        class="btn btn-outline-warning w-100 text-start mb-2"
+    >
+        ➕
+        <span class="ms-2">
+            Add Payment
+        </span>
+    </a>
+
+    {% endif %}
+
+    {% endif %}
+         {% if request.user.profile.role == "ADMIN" or request.user.profile.payments_view %}
+     <a
+        href="{% url 'payment_report' %}"
+        class="nav-link"
+    >
+        📊 Payment Report
+    </a>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- SALARIES -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.salaries_view or request.user.profile.salaries_add %}
+
+    <small class="text-muted fw-bold text-uppercase d-block mt-4 mb-2">
+        Salaries
+    </small>
+
+
+    {% if request.user.profile.salaries_view %}
+
+    <a
+        href="{% url 'salary_list' %}"
+        class="btn btn-outline-primary w-100 text-start mb-2"
+    >
+        💰
+        <span class="ms-2">
+            Teacher Salaries
+        </span>
+    </a>
+
+
+    <a
+        href="{% url 'salary_outstanding' %}"
+        class="btn btn-outline-danger w-100 text-start mb-2"
+    >
+        ⚠️
+        <span class="ms-2">
+            Outstanding Salaries
+        </span>
+    </a>
+
+
+   
+
+    {% endif %}
+
+   
+
+    {% endif %}
+
+
+    {% if request.user.profile.salaries_add %}
+
+    <a
+        href="{% url 'salary_add' %}"
+        class="btn btn-outline-success w-100 text-start mb-2"
+    >
+        ➕
+        <span class="ms-2">
+            Add Salary
+        </span>
+    </a>
+
+    {% endif %}
+
+    {% endif %}
+    {% if request.user.profile.role == "ADMIN" or request.user.profile.salaries_view %}
+     <a
+        href="{% url 'salary_report' %}"
+        class="nav-link"
+    >
+        📊 Salary Report
+    </a>
+   
+
+    <!-- ================================================= -->
+    <!-- USER MANAGEMENT -->
+    <!-- ================================================= -->
+  <small class="text-muted fw-bold text-uppercase d-block mt-4 mb-2">
+        User Management
+    </small>
+    {% if request.user.profile.users_view %}
+
+  
+
+    <a
+        href="{% url 'user_list' %}"
+        class="btn btn-outline-dark w-100 text-start mb-2"
+    >
+        👥
+        <span class="ms-2">
+            Users
+        </span>
+    </a>
+
+
+    {% endif %}
+
+    {% if request.user.profile.role == "ADMIN" or request.user.profile.users_view %}
+     <a
+        href="{% url 'user_report' %}"
+        class="nav-link mb-3"
+    >
+        📊 Users Report
+    </a>
+    {% endif %}
+  <a
+    href="{% url 'profile' %}"
+    class="btn btn-outline-success w-100 text-start mb-3"
+>
+    👤 My Profile
+</a>
+<a
+    href="{% url 'change_password' %}"
+    class="btn btn-outline-warning w-100 text-start mb-3"
+>
+    🔐 Change Password
+</a>
+
+
+    <!-- ================================================= -->
+    <!-- USER INFO -->
+    <!-- ================================================= -->
+
+    <hr class="mt-4">
+
+    <div class="bg-light rounded p-3 mb-2">
+
+        <small class="text-muted">
+            Logged in as
+        </small>
+
+        <div class="fw-bold text-dark">
+            👤 {{ user.username }}
+        </div>
+
+        {% if request.user.profile.role == "ADMIN" %}
+
+        <small class="text-danger fw-bold">
+            Administrator
+        </small>
+
+        {% else %}
+
+        <small class="text-primary fw-bold">
+            {{ request.user.profile.get_role_display }}
+        </small>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <a
+        href="{% url 'logout' %}"
+        class="btn btn-danger w-100"
+    >
+        🚪
+        <span class="ms-2">
+            Logout
+        </span>
+    </a>
+
+
+    {% endif %}
+
+</aside>

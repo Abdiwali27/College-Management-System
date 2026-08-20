@@ -1,0 +1,468 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Performance
+{% endblock %}
+
+{% block content %}
+
+<!-- ================================================= -->
+<!-- HEADER -->
+<!-- ================================================= -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold mb-1">
+            📊 Student Performance
+        </h1>
+
+        <p class="text-muted mb-0">
+            Exam performance and statistics
+        </p>
+
+    </div>
+
+
+    <a
+        href="{% url 'exam_list' %}"
+        class="btn btn-secondary"
+    >
+        ← Back to Exams
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- STUDENT INFORMATION -->
+<!-- ================================================= -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex align-items-center">
+
+            <div
+                class="rounded-circle bg-primary text-white
+                       d-flex align-items-center justify-content-center
+                       me-3"
+                style="width: 60px; height: 60px;"
+            >
+
+                {{ student.name|first|upper }}
+
+            </div>
+
+
+            <div>
+
+                <h3 class="fw-bold mb-1">
+                    {{ student.name }}
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Student Exam Performance
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- STATISTICS -->
+<!-- ================================================= -->
+
+<div class="row g-4 mb-4">
+
+
+    <!-- TOTAL EXAMS -->
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Total Exams
+                </p>
+
+                <h2 class="fw-bold">
+                    {{ total_exams }}
+                </h2>
+
+                <span class="fs-3">
+                    📝
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AVERAGE -->
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Average Percentage
+                </p>
+
+                <h2 class="fw-bold text-primary">
+
+                    {{ average_percentage|floatformat:2 }}%
+
+                </h2>
+
+                <span class="fs-3">
+                    📈
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HIGHEST -->
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Highest Score
+                </p>
+
+                <h2 class="fw-bold text-success">
+
+                    {{ highest_percentage|floatformat:2 }}%
+
+                </h2>
+
+                <span class="fs-3">
+                    🏆
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOWEST -->
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Lowest Score
+                </p>
+
+                <h2 class="fw-bold text-danger">
+
+                    {{ lowest_percentage|floatformat:2 }}%
+
+                </h2>
+
+                <span class="fs-3">
+                    📉
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- PASS / FAIL -->
+<!-- ================================================= -->
+
+<div class="row g-4 mb-4">
+
+
+    <div class="col-md-6">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+                            Passed Exams
+                        </p>
+
+                        <h2 class="fw-bold text-success">
+                            {{ passed_exams }}
+                        </h2>
+
+                    </div>
+
+                    <div class="fs-1">
+                        ✅
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-6">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+                            Failed Exams
+                        </p>
+
+                        <h2 class="fw-bold text-danger">
+                            {{ failed_exams }}
+                        </h2>
+
+                    </div>
+
+                    <div class="fs-1">
+                        ❌
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- EXAM HISTORY -->
+<!-- ================================================= -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 py-3">
+
+        <h4 class="fw-bold mb-0">
+            📋 Exam History
+        </h4>
+
+    </div>
+
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Exam</th>
+
+                        <th>Course</th>
+
+                        <th>Date</th>
+
+                        <th>Total Marks</th>
+
+                        <th>Marks</th>
+
+                        <th>Percentage</th>
+
+                        <th>Grade</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for result in results %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                {{ result.exam.name }}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+                            {{ result.exam.course }}
+                        </td>
+
+
+                        <td>
+                            {{ result.exam.exam_date|date:"M d, Y" }}
+                        </td>
+
+
+                        <td>
+                            {{ result.exam.total_marks }}
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                {{ result.marks_obtained }}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+
+                            <strong class="text-primary">
+
+                                {{ result.percentage|floatformat:2 }}%
+
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+
+                            {% if result.grade == "A" %}
+
+                                <span class="badge bg-success">
+                                    A
+                                </span>
+
+                            {% elif result.grade == "B" %}
+
+                                <span class="badge bg-primary">
+                                    B
+                                </span>
+
+                            {% elif result.grade == "C" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    C
+                                </span>
+
+                            {% elif result.grade == "D" %}
+
+                                <span class="badge bg-secondary">
+                                    D
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    F
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="text-center text-muted py-5"
+                        >
+
+                            <div class="fs-1 mb-2">
+                                📝
+                            </div>
+
+                            <h5>
+                                No Exam Results
+                            </h5>
+
+                            <p class="mb-0">
+                                This student has no exam results yet.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FOOTER -->
+<!-- ================================================= -->
+
+<div class="text-center text-muted py-4">
+
+    <small>
+        Student Performance Report
+    </small>
+
+</div>
+
+
+{% endblock %}

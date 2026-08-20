@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}
+Teacher Report
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            👨‍🏫 Teacher Report
+        </h2>
+
+        <p class="text-muted mb-0">
+            Complete teacher information report
+        </p>
+
+    </div>
+
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'teacher_report_pdf' %}"
+            class="btn btn-danger"
+        >
+            📄 PDF
+        </a>
+
+        <a
+            href="{% url 'teacher_report_excel' %}"
+            class="btn btn-success"
+        >
+            📊 Excel
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SUMMARY
+===================================================== -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Total Teachers
+                </p>
+
+                <h3 class="fw-bold mb-0">
+                    {{ teachers|length }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Report Type
+                </p>
+
+                <h5 class="fw-bold mb-0">
+                    Teacher Report
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Available Formats
+                </p>
+
+                <h5 class="fw-bold mb-0">
+                    PDF / Excel
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TABLE
+===================================================== -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body">
+
+        <h5 class="fw-bold mb-3">
+            📋 Teacher Information
+        </h5>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Name</th>
+
+                        <th>Subject</th>
+
+                        <th>Salary</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for teacher in teachers %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="fw-semibold">
+                            👨‍🏫 {{ teacher.name }}
+                        </td>
+
+                        <td>
+                            {{ teacher.subject }}
+                        </td>
+
+                        <td class="fw-semibold text-success">
+                            ${{ teacher.salary }}
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="text-center py-5 text-muted"
+                        >
+
+                            <div class="fs-1">
+                                👨‍🏫
+                            </div>
+
+                            <h5>
+                                No Teachers Found
+                            </h5>
+
+                            <p>
+                                There are no teachers available.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

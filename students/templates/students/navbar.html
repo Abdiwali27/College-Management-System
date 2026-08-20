@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+    <div class="container-fluid">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="{% url 'dashboard' %}"
+        >
+            🎓 College Management System
+        </a>
+
+
+        <div class="navbar-nav ms-auto">
+
+            {% if user.is_authenticated %}
+
+                <span class="nav-link text-white">
+                    Hello, {{ user.username }}
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</nav>

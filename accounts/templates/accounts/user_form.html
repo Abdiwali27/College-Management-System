@@ -1,0 +1,1159 @@
+ {% extends "base.html" %}
+
+{% block title %}
+    {% if edit_mode %}
+        Edit User
+    {% else %}
+        Add User
+    {% endif %}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ================================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ================================================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+
+                {% if edit_mode %}
+                    ✏️ Edit User
+                {% else %}
+                    ➕ Add User
+                {% endif %}
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                {% if edit_mode %}
+                    Update user information and permissions
+                {% else %}
+                    Create a new system user and assign permissions
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'user_list' %}"
+            class="btn btn-secondary"
+        >
+            ← Back to Users
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FORM -->
+    <!-- ================================================= -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- ================================================= -->
+        <!-- FORM ERRORS -->
+        <!-- ================================================= -->
+
+        {% if form.non_field_errors %}
+
+            <div class="alert alert-danger">
+
+                {% for error in form.non_field_errors %}
+
+                    <div>
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ================================================= -->
+        <!-- USER INFORMATION -->
+        <!-- ================================================= -->
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+                    👤 User Information
+                </h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <div class="row">
+
+
+                    <!-- USERNAME -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- FIRST NAME -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-bold">
+                            First Name
+                        </label>
+
+                        {{ form.first_name }}
+
+                        {% for error in form.first_name.errors %}
+
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- LAST NAME -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Last Name
+                        </label>
+
+                        {{ form.last_name }}
+
+                        {% for error in form.last_name.errors %}
+
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- ROLE -->
+                <!-- ================================================= -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Role
+                    </label>
+
+                    {{ form.role }}
+
+                    {% for error in form.role.errors %}
+
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- PASSWORD -->
+                <!-- ================================================= -->
+
+                <div class="row">
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            {{ form.password.label }}
+
+                        </label>
+
+                        {{ form.password }}
+
+                        {% for error in form.password.errors %}
+
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            {{ form.confirm_password.label }}
+
+                        </label>
+
+                        {{ form.confirm_password }}
+
+                        {% for error in form.confirm_password.errors %}
+
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- ACTIVE STATUS -->
+                <!-- ================================================= -->
+
+                {% if form.is_active %}
+
+                    <div class="form-check mt-2">
+
+                        {{ form.is_active }}
+
+                        <label class="form-check-label fw-bold">
+
+                            Active User
+
+                        </label>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- PERMISSIONS -->
+        <!-- ================================================= -->
+
+        <div class="card border-0 shadow-sm mb-4">
+
+
+            <!-- HEADER -->
+
+            <div class="card-header bg-dark text-white">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h5 class="mb-0">
+                            🔐 Permissions
+                        </h5>
+
+                        <small>
+                            Select what this user is allowed to access
+                        </small>
+
+                    </div>
+
+
+                    <!-- GLOBAL SELECT ALL -->
+
+                    <button
+                        type="button"
+                        class="btn btn-light btn-sm"
+                        id="selectAllPermissions"
+                    >
+                        ☑ Select All Permissions
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body">
+
+
+                <!-- ================================================= -->
+                <!-- STUDENTS -->
+                <!-- ================================================= -->
+
+                <div
+                    class="permission-group mb-4"
+                    data-group="students"
+                >
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="fw-bold mb-0">
+                            👨‍🎓 Students
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary btn-sm select-group"
+                            data-group="students"
+                        >
+                            Select All
+                        </button>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.students_view }}
+
+                                <label class="form-check-label">
+                                    View Students
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.students_add }}
+
+                                <label class="form-check-label">
+                                    Add Students
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.students_edit }}
+
+                                <label class="form-check-label">
+                                    Edit Students
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.students_delete }}
+
+                                <label class="form-check-label">
+                                    Delete Students
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ================================================= -->
+                <!-- TEACHERS -->
+                <!-- ================================================= -->
+
+                <div
+                    class="permission-group mb-4"
+                    data-group="teachers"
+                >
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="fw-bold mb-0">
+                            👨‍🏫 Teachers
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary btn-sm select-group"
+                            data-group="teachers"
+                        >
+                            Select All
+                        </button>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.teachers_view }}
+
+                                <label class="form-check-label">
+                                    View Teachers
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.teachers_add }}
+
+                                <label class="form-check-label">
+                                    Add Teachers
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.teachers_edit }}
+
+                                <label class="form-check-label">
+                                    Edit Teachers
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.teachers_delete }}
+
+                                <label class="form-check-label">
+                                    Delete Teachers
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ================================================= -->
+                <!-- COURSES -->
+                <!-- ================================================= -->
+
+                <div
+                    class="permission-group mb-4"
+                    data-group="courses"
+                >
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="fw-bold mb-0">
+                            📚 Courses
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary btn-sm select-group"
+                            data-group="courses"
+                        >
+                            Select All
+                        </button>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.courses_view }}
+
+                                <label class="form-check-label">
+                                    View Courses
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.courses_add }}
+
+                                <label class="form-check-label">
+                                    Add Courses
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.courses_edit }}
+
+                                <label class="form-check-label">
+                                    Edit Courses
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.courses_delete }}
+
+                                <label class="form-check-label">
+                                    Delete Courses
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ================================================= -->
+                <!-- EXAMS -->
+                <!-- ================================================= -->
+
+                <div
+                    class="permission-group mb-4"
+                    data-group="exams"
+                >
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="fw-bold mb-0">
+                            📝 Exams
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary btn-sm select-group"
+                            data-group="exams"
+                        >
+                            Select All
+                        </button>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.exams_view }}
+
+                                <label class="form-check-label">
+                                    View Exams
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.exams_add }}
+
+                                <label class="form-check-label">
+                                    Add Exams
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.exams_edit }}
+
+                                <label class="form-check-label">
+                                    Edit Exams
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.exams_delete }}
+
+                                <label class="form-check-label">
+                                    Delete Exams
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ================================================= -->
+                <!-- PAYMENTS -->
+                <!-- ================================================= -->
+
+                <div
+                    class="permission-group mb-4"
+                    data-group="payments"
+                >
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="fw-bold mb-0">
+                            💰 Payments
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary btn-sm select-group"
+                            data-group="payments"
+                        >
+                            Select All
+                        </button>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.payments_view }}
+
+                                <label class="form-check-label">
+                                    View Payments
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.payments_add }}
+
+                                <label class="form-check-label">
+                                    Add Payments
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.payments_edit }}
+
+                                <label class="form-check-label">
+                                    Edit Payments
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.payments_delete }}
+
+                                <label class="form-check-label">
+                                    Delete Payments
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ================================================= -->
+                <!-- SALARIES -->
+                <!-- ================================================= -->
+
+                <div
+                    class="permission-group mb-4"
+                    data-group="salaries"
+                >
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="fw-bold mb-0">
+                            💵 Salaries
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary btn-sm select-group"
+                            data-group="salaries"
+                        >
+                            Select All
+                        </button>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.salaries_view }}
+
+                                <label class="form-check-label">
+                                    View Salaries
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.salaries_add }}
+
+                                <label class="form-check-label">
+                                    Add Salaries
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.salaries_edit }}
+
+                                <label class="form-check-label">
+                                    Edit Salaries
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.salaries_delete }}
+
+                                <label class="form-check-label">
+                                    Delete Salaries
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ================================================= -->
+                <!-- USER MANAGEMENT -->
+                <!-- ================================================= -->
+
+                <div
+                    class="permission-group mb-3"
+                    data-group="users"
+                >
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="fw-bold mb-0">
+                            👥 User Management
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary btn-sm select-group"
+                            data-group="users"
+                        >
+                            Select All
+                        </button>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.users_view }}
+
+                                <label class="form-check-label">
+                                    View Users
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.users_add }}
+
+                                <label class="form-check-label">
+                                    Add Users
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.users_edit }}
+
+                                <label class="form-check-label">
+                                    Edit Users
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <div class="form-check">
+
+                                {{ form.users_delete }}
+
+                                <label class="form-check-label">
+                                    Delete Users
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- BUTTONS -->
+        <!-- ================================================= -->
+
+        <div class="d-flex gap-2 mb-5">
+
+            <button
+                type="submit"
+                class="btn btn-success"
+            >
+
+                💾
+
+                {% if edit_mode %}
+                    Save Changes
+                {% else %}
+                    Create User
+                {% endif %}
+
+            </button>
+
+
+            {% if edit_mode %}
+
+                <a
+                    href="{% url 'user_detail' user_obj.pk %}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'user_list' %}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </form>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =================================================
+    // ALL PERMISSION CHECKBOXES
+    // =================================================
+
+    const checkboxes = document.querySelectorAll(
+        ".permission-group input[type='checkbox']"
+    );
+
+
+    // =================================================
+    // GLOBAL SELECT ALL
+    // =================================================
+
+    const selectAllButton =
+        document.getElementById("selectAllPermissions");
+
+
+    if (selectAllButton) {
+
+        selectAllButton.addEventListener("click", function () {
+
+            const allChecked =
+                Array.from(checkboxes).every(
+                    checkbox => checkbox.checked
+                );
+
+
+            checkboxes.forEach(function (checkbox) {
+
+                checkbox.checked = !allChecked;
+
+            });
+
+
+            if (allChecked) {
+
+                this.innerHTML =
+                    "☑ Select All Permissions";
+
+            } else {
+
+                this.innerHTML =
+                    "☐ Unselect All Permissions";
+
+            }
+
+        });
+
+    }
+
+
+    // =================================================
+    // GROUP SELECT ALL
+    // =================================================
+
+    document
+        .querySelectorAll(".select-group")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const group =
+                    this.dataset.group;
+
+
+                const groupElement =
+                    document.querySelector(
+                        `.permission-group[data-group="${group}"]`
+                    );
+
+
+                if (!groupElement) {
+                    return;
+                }
+
+
+                const groupCheckboxes =
+                    groupElement.querySelectorAll(
+                        "input[type='checkbox']"
+                    );
+
+
+                const allChecked =
+                    Array.from(groupCheckboxes).every(
+                        checkbox => checkbox.checked
+                    );
+
+
+                groupCheckboxes.forEach(function (checkbox) {
+
+                    checkbox.checked = !allChecked;
+
+                });
+
+
+                if (allChecked) {
+
+                    this.innerHTML =
+                        "Select All";
+
+                } else {
+
+                    this.innerHTML =
+                        "Unselect All";
+
+                }
+
+            });
+
+        });
+
+});
+
+</script>
+
+{% endblock %}

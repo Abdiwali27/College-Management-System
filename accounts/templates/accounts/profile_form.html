@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Profile
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- ============================================== -->
+    <!-- HEADER -->
+    <!-- ============================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+                ✏️ Edit Profile
+            </h1>
+
+            <p class="text-muted mb-0">
+                Update your personal information
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'profile' %}"
+            class="btn btn-secondary"
+        >
+            ← Back to Profile
+        </a>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- FORM -->
+    <!-- ============================================== -->
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+                        👤 Personal Information
+                    </h5>
+
+                </div>
+
+
+                <div class="card-body p-4">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <!-- ====================================== -->
+                        <!-- FORM ERRORS -->
+                        <!-- ====================================== -->
+
+                        {% if form.non_field_errors %}
+
+                            <div class="alert alert-danger">
+
+                                {% for error in form.non_field_errors %}
+
+                                    <div>
+                                        {{ error }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- ====================================== -->
+                        <!-- FIRST NAME -->
+                        <!-- ====================================== -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="{{ form.first_name.id_for_label }}"
+                                class="form-label fw-bold"
+                            >
+                                First Name
+                            </label>
+
+                            {{ form.first_name }}
+
+                            {% for error in form.first_name.errors %}
+
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- ====================================== -->
+                        <!-- LAST NAME -->
+                        <!-- ====================================== -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="{{ form.last_name.id_for_label }}"
+                                class="form-label fw-bold"
+                            >
+                                Last Name
+                            </label>
+
+                            {{ form.last_name }}
+
+                            {% for error in form.last_name.errors %}
+
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- ====================================== -->
+                        <!-- USERNAME -->
+                        <!-- ====================================== -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-bold">
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ request.user.username }}"
+                                readonly
+                            >
+
+                            <small class="text-muted">
+                                Username cannot be changed here.
+                            </small>
+
+                        </div>
+
+
+                        <!-- ====================================== -->
+                        <!-- ROLE -->
+                        <!-- ====================================== -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+                                Role
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ request.user.profile.get_role_display }}"
+                                readonly
+                            >
+
+                            <small class="text-muted">
+                                Your role can only be changed by an administrator.
+                            </small>
+
+                        </div>
+
+
+                        <!-- ====================================== -->
+                        <!-- BUTTONS -->
+                        <!-- ====================================== -->
+
+                        <div class="d-flex gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+                                💾 Save Changes
+                            </button>
+
+
+                            <a
+                                href="{% url 'profile' %}"
+                                class="btn btn-secondary"
+                            >
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if form.instance.pk %}
+Edit Teacher Salary
+{% else %}
+Add Teacher Salary
+{% endif %}
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+
+                    <!-- Header -->
+
+                    <div class="mb-4">
+
+                        <h2 class="fw-bold">
+
+                            {% if form.instance.pk %}
+
+                                ✏️ Edit Teacher Salary
+
+                            {% else %}
+
+                                ➕ Add Teacher Salary
+
+                            {% endif %}
+
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Enter teacher monthly salary information.
+                        </p>
+
+                    </div>
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <!-- Errors -->
+
+                        {% if form.non_field_errors %}
+
+                            <div class="alert alert-danger">
+
+                                {{ form.non_field_errors }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- Teacher -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+
+                                Teacher
+
+                            </label>
+
+                            {{ form.teacher }}
+
+                            {% for error in form.teacher.errors %}
+
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- Month / Year -->
+
+                        <div class="row">
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+
+                                    Month
+
+                                </label>
+
+                                {{ form.month }}
+
+                                {% for error in form.month.errors %}
+
+                                    <div class="text-danger small">
+                                        {{ error }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+
+                                    Year
+
+                                </label>
+
+                                {{ form.year }}
+
+                                {% for error in form.year.errors %}
+
+                                    <div class="text-danger small">
+                                        {{ error }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Salary / Paid -->
+
+                        <div class="row">
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+
+                                    Monthly Salary
+
+                                </label>
+
+                                {{ form.monthly_salary }}
+
+                                {% for error in form.monthly_salary.errors %}
+
+                                    <div class="text-danger small">
+                                        {{ error }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+
+                                    Amount Paid
+
+                                </label>
+
+                                {{ form.amount_paid }}
+
+                                {% for error in form.amount_paid.errors %}
+
+                                    <div class="text-danger small">
+                                        {{ error }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Payment Date -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+
+                                Payment Date
+
+                            </label>
+
+                            {{ form.payment_date }}
+
+                            {% for error in form.payment_date.errors %}
+
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- Notes -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Notes
+
+                            </label>
+
+                            {{ form.notes }}
+
+                            {% for error in form.notes.errors %}
+
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- Buttons -->
+
+                        <div class="d-flex justify-content-between">
+
+                            <a
+                                href="{% url 'salary_list' %}"
+                                class="btn btn-secondary">
+
+                                ← Cancel
+
+                            </a>
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                                {% if form.instance.pk %}
+
+                                    💾 Update Salary
+
+                                {% else %}
+
+                                    💾 Save Salary
+
+                                {% endif %}
+
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

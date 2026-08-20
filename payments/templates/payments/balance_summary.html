@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Payment Balance
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold mb-4">
+        📊 Payment Balance Summary
+    </h2>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Fees
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        ${{ total_fee }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Paid
+                    </h6>
+
+                    <h2 class="fw-bold text-success">
+                        ${{ total_paid }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Outstanding
+                    </h6>
+
+                    <h2 class="fw-bold text-danger">
+                        ${{ total_balance }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h5>
+                        ✅ Paid
+                    </h5>
+
+                    <h2 class="text-success">
+                        {{ paid_count }}
+                    </h2>
+
+                    <p class="text-muted">
+                        Students
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h5>
+                        ⚠️ Partial
+                    </h5>
+
+                    <h2 class="text-warning">
+                        {{ partial_count }}
+                    </h2>
+
+                    <p class="text-muted">
+                        Students
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h5>
+                        ❌ Unpaid
+                    </h5>
+
+                    <h2 class="text-danger">
+                        {{ unpaid_count }}
+                    </h2>
+
+                    <p class="text-muted">
+                        Students
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

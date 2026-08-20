@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Payment Details
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between">
+
+                        <h2 class="fw-bold">
+                            💳 Payment Details
+                        </h2>
+
+                        {% if payment.status == "Paid" %}
+
+                            <span class="badge bg-success fs-6">
+                                Paid
+                            </span>
+
+                        {% elif payment.status == "Partial" %}
+
+                            <span class="badge bg-warning text-dark fs-6">
+                                Partial
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger fs-6">
+                                Unpaid
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <hr>
+
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <strong>Student</strong>
+
+                            <p class="text-muted">
+                                {{ payment.student }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <strong>Course</strong>
+
+                            <p class="text-muted">
+                                {{ payment.course }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <strong>Month</strong>
+
+                            <p class="text-muted">
+                                {{ payment.get_month_display }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <strong>Year</strong>
+
+                            <p class="text-muted">
+                                {{ payment.year }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <strong>Payment Date</strong>
+
+                            <p class="text-muted">
+                                {{ payment.payment_date|default:"-" }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <strong>Monthly Fee</strong>
+
+                            <p class="text-muted">
+                                ${{ payment.monthly_fee }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <strong>Amount Paid</strong>
+
+                            <p class="text-muted">
+                                ${{ payment.amount_paid }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <strong>Balance</strong>
+
+                            <p class="text-muted">
+                                ${{ payment.balance }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <strong>Payment Method</strong>
+
+                            <p class="text-muted">
+                                {{ payment.payment_method }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-12">
+
+                            <strong>Note</strong>
+
+                            <p class="text-muted">
+                                {{ payment.note|default:"No note" }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="d-flex gap-2">
+
+                        <a
+                            href="{% url 'payment_edit' payment.pk %}"
+                            class="btn btn-warning">
+
+                            ✏️ Edit
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'payment_delete' payment.pk %}"
+                            class="btn btn-danger">
+
+                            🗑️ Delete
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'payment_list' %}"
+                            class="btn btn-secondary">
+
+                            Back
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

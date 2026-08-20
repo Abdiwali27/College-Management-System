@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block title %}
+Teacher Salary Report
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="fw-bold mb-1">
+            💰 Teacher Salary Report
+        </h2>
+
+        <p class="text-muted mb-0">
+            Salary report for {{ selected_month }}/{{ selected_year }}
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'salary_report_pdf' %}?month={{ selected_month }}&year={{ selected_year }}"
+            class="btn btn-danger"
+        >
+            📄 PDF
+        </a>
+
+        <a
+            href="{% url 'salary_report_excel' %}?month={{ selected_month }}&year={{ selected_year }}"
+            class="btn btn-success"
+        >
+            📊 Excel
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- FILTER -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="get" class="row g-3">
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Search Teacher
+                </label>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    class="form-control"
+                    placeholder="Search teacher..."
+                >
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Month
+                </label>
+
+                <select
+                    name="month"
+                    class="form-select"
+                >
+
+                    {% for number, name in months %}
+
+                        <option
+                            value="{{ number }}"
+                            {% if number == selected_month %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Year
+                </label>
+
+                <select
+                    name="year"
+                    class="form-select"
+                >
+
+                    {% for year in years %}
+
+                        <option
+                            value="{{ year }}"
+                            {% if year == selected_year %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ year }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                >
+                    🔎 Search
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- SUMMARY -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Total Salary
+                </p>
+
+                <h4 class="fw-bold">
+                    ${{ total_salary }}
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Total Paid
+                </p>
+
+                <h4 class="fw-bold text-success">
+                    ${{ total_paid }}
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Outstanding
+                </p>
+
+                <h4 class="fw-bold text-danger">
+                    ${{ total_balance }}
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLE -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+                        <th>Teacher</th>
+                        <th>Monthly Salary</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                        <th>Payment Date</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for salary in salaries %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td>
+                            👨‍🏫 {{ salary.teacher.name }}
+                        </td>
+
+                        <td>
+                            ${{ salary.monthly_salary }}
+                        </td>
+
+                        <td class="text-success fw-semibold">
+                            ${{ salary.amount_paid }}
+                        </td>
+
+                        <td class="text-danger fw-semibold">
+                            ${{ salary.balance }}
+                        </td>
+
+                        <td>
+
+                            {% if salary.status == "Paid" %}
+
+                                <span class="badge bg-success">
+                                    🟢 Paid
+                                </span>
+
+                            {% elif salary.status == "Partial" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    🟡 Partial
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    🔴 Unpaid
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ salary.payment_date|default:"-" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="text-center py-5"
+                        >
+
+                            <div class="fs-1">
+                                💰
+                            </div>
+
+                            <h5>
+                                No Salary Records
+                            </h5>
+
+                            <p class="text-muted">
+                                No salary records found.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

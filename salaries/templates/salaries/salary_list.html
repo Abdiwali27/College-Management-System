@@ -1,0 +1,741 @@
+{% extends "base.html" %}
+
+{% block title %}
+Teacher Salaries
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                💰 Teacher Salaries
+            </h2>
+
+            <p class="text-muted mb-0">
+                {{ current_month }} {{ current_year }} — Monthly Salary Payments
+            </p>
+
+        </div>
+
+
+        <div class="d-flex gap-2">
+
+            <!-- Outstanding -->
+
+            <a
+                href="{% url 'salary_outstanding' %}"
+                class="btn btn-outline-danger">
+
+                ⚠️ Outstanding
+
+            </a>
+
+
+            <!-- Add Salary -->
+
+            <a
+                href="{% url 'salary_add' %}"
+                class="btn btn-primary">
+
+                ➕ Add Salary
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         SUMMARY CARDS
+    ========================== -->
+
+    <div class="row g-3 mb-4">
+
+
+        <!-- Salary Records -->
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Salary Records
+                            </p>
+
+                            <h3 class="fw-bold mb-0">
+                                {{ salary_count }}
+                            </h3>
+
+                        </div>
+
+                        <div class="fs-2">
+                            👨‍🏫
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Paid -->
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Paid
+                            </p>
+
+                            <h3 class="fw-bold text-success mb-0">
+                                {{ paid_count }}
+                            </h3>
+
+                        </div>
+
+                        <div class="fs-2">
+                            🟢
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Partial / Unpaid -->
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Partial / Unpaid
+                            </p>
+
+                            <h3 class="fw-bold text-warning mb-0">
+                                {{ pending_count }}
+                            </h3>
+
+                        </div>
+
+                        <div class="fs-2">
+                            🟡
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Outstanding -->
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Outstanding
+                            </p>
+
+                            <h3 class="fw-bold text-danger mb-0">
+                                ${{ total_outstanding }}
+                            </h3>
+
+                        </div>
+
+                        <div class="fs-2">
+                            🔴
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         TOTAL FINANCIAL SUMMARY
+    ========================== -->
+
+    <div class="row g-3 mb-4">
+
+
+        <!-- Total Salary -->
+
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Total Monthly Salary
+                            </p>
+
+                            <h4 class="fw-bold mb-0">
+                                ${{ total_salary }}
+                            </h4>
+
+                        </div>
+
+                        <div class="fs-2">
+                            💰
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Total Paid -->
+
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Total Paid This Month
+                            </p>
+
+                            <h4 class="fw-bold text-success mb-0">
+                                ${{ total_paid }}
+                            </h4>
+
+                        </div>
+
+                        <div class="fs-2">
+                            💵
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<!-- =========================
+     SEARCH
+========================== -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-2">
+
+                <div class="col-md-8">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ search }}"
+                        class="form-control"
+                        placeholder="🔍 Search teacher name..."
+                    >
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                    >
+                        🔍 Search
+                    </button>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <a
+                        href="{% url 'salary_list' %}"
+                        class="btn btn-secondary w-100"
+                    >
+                        Reset
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+    <!-- =========================
+         SALARY TABLE
+    ========================== -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+
+            <!-- Table Header -->
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <div>
+
+                    <h5 class="fw-bold mb-1">
+                        📋 Current Month Salaries
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        {{ current_month }} {{ current_year }}
+                    </p>
+
+                </div>
+
+
+                <span class="badge bg-primary">
+
+                    {{ salary_count }} Records
+
+                </span>
+
+            </div>
+
+
+
+            <!-- Table -->
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Teacher</th>
+
+                            <th>Monthly Salary</th>
+
+                            <th>Amount Paid</th>
+
+                            <th>Balance</th>
+
+                            <th>Status</th>
+
+                            <th>Payment Date</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        {% for salary in salaries %}
+
+                        <tr>
+
+
+                            <!-- Number -->
+
+                            <td>
+                                {{ forloop.counter }}
+                            </td>
+
+
+
+                            <!-- Teacher -->
+
+                            <td>
+
+                                <div class="fw-semibold">
+
+                                    👨‍🏫 {{ salary.teacher }}
+
+                                </div>
+
+                            </td>
+
+
+
+                            <!-- Monthly Salary -->
+
+                            <td>
+
+                                <span class="fw-semibold">
+
+                                    ${{ salary.monthly_salary }}
+
+                                </span>
+
+                            </td>
+
+
+
+                            <!-- Amount Paid -->
+
+                            <td>
+
+                                <span class="text-success fw-semibold">
+
+                                    ${{ salary.amount_paid }}
+
+                                </span>
+
+                            </td>
+
+
+
+                            <!-- Balance -->
+
+                            <td>
+
+                                {% if salary.balance > 0 %}
+
+                                    <span class="text-danger fw-bold">
+
+                                        ${{ salary.balance }}
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-success fw-bold">
+
+                                        $0
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+
+                            <!-- Status -->
+
+                            <td>
+
+                                {% if salary.status == "Paid" %}
+
+                                    <span class="badge bg-success">
+
+                                        🟢 Paid
+
+                                    </span>
+
+
+                                {% elif salary.status == "Partial" %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        🟡 Partial
+
+                                    </span>
+
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+
+                                        🔴 Unpaid
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+
+                            <!-- Payment Date -->
+
+                            <td>
+
+                                {{ salary.payment_date|default:"-" }}
+
+                            </td>
+
+
+
+                            <!-- Actions -->
+
+                            <td>
+
+                                <div class="d-flex gap-1">
+
+
+                                    <!-- History -->
+
+                                    <a
+                                        href="{% url 'salary_history' salary.teacher.id %}"
+                                        class="btn btn-secondary btn-sm"
+                                        title="Salary History">
+
+                                        📜
+
+                                    </a>
+
+
+
+                                    <!-- Detail -->
+
+                                    <a
+                                        href="{% url 'salary_detail' salary.pk %}"
+                                        class="btn btn-info btn-sm"
+                                        title="View Salary">
+
+                                        👁️
+
+                                    </a>
+
+
+
+                                    <!-- Edit -->
+
+                                    <a
+                                        href="{% url 'salary_edit' salary.pk %}"
+                                        class="btn btn-warning btn-sm"
+                                        title="Edit Salary">
+
+                                        ✏️
+
+                                    </a>
+
+
+
+                                    <!-- Delete -->
+
+                                    <a
+                                        href="{% url 'salary_delete' salary.pk %}"
+                                        class="btn btn-danger btn-sm"
+                                        title="Delete Salary">
+
+                                        🗑️
+
+                                    </a>
+
+
+                                </div>
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% empty %}
+
+
+                        <!-- Empty -->
+
+                        <tr>
+
+                            <td
+                                colspan="8"
+                                class="text-center py-5">
+
+
+                                <div class="fs-1 mb-3">
+                                    💰
+                                </div>
+
+
+                                <h5 class="fw-bold">
+
+                                    No Salary Records
+
+                                </h5>
+
+
+                                <p class="text-muted">
+
+                                    No salary has been recorded for
+                                    {{ current_month }}
+                                    {{ current_year }}.
+
+                                </p>
+
+
+                                <a
+                                    href="{% url 'salary_add' %}"
+                                    class="btn btn-primary">
+
+                                    ➕ Add Salary
+
+                                </a>
+
+
+                            </td>
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+
+                    <!-- Footer -->
+
+                    {% if salaries %}
+
+                    <tfoot class="table-light">
+
+                        <tr>
+
+                            <th colspan="2" class="text-end">
+
+                                Total:
+
+                            </th>
+
+
+                            <th>
+
+                                ${{ total_salary }}
+
+                            </th>
+
+
+                            <th class="text-success">
+
+                                ${{ total_paid }}
+
+                            </th>
+
+
+                            <th class="text-danger">
+
+                                ${{ total_outstanding }}
+
+                            </th>
+
+
+                            <th colspan="3">
+                            </th>
+
+                        </tr>
+
+                    </tfoot>
+
+                    {% endif %}
+
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         BOTTOM ACTIONS
+    ========================== -->
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+
+
+        <a
+            href="{% url 'salary_outstanding' %}"
+            class="btn btn-outline-danger">
+
+            ⚠️ Outstanding Salaries
+
+        </a>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

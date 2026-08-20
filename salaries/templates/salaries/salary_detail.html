@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}
+Salary Detail
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <div>
+
+                            <h2 class="fw-bold mb-1">
+                                💰 Salary Detail
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                {{ salary.teacher }}
+                            </p>
+
+                        </div>
+
+
+                        <div>
+
+                            {% if salary.status == "Paid" %}
+
+                                <span class="badge bg-success fs-6">
+                                    🟢 Paid
+                                </span>
+
+                            {% elif salary.status == "Partial" %}
+
+                                <span class="badge bg-warning text-dark fs-6">
+                                    🟡 Partial
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger fs-6">
+                                    🔴 Unpaid
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row g-3">
+
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Teacher
+                                </small>
+
+                                <h5 class="fw-bold mb-0">
+                                    {{ salary.teacher }}
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Month
+                                </small>
+
+                                <h5 class="fw-bold mb-0">
+
+                                    {{ salary.get_month_display }}
+                                    {{ salary.year }}
+
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Monthly Salary
+                                </small>
+
+                                <h5 class="fw-bold">
+                                    ${{ salary.monthly_salary }}
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Amount Paid
+                                </small>
+
+                                <h5 class="fw-bold text-success">
+                                    ${{ salary.amount_paid }}
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Balance
+                                </small>
+
+                                <h5 class="fw-bold text-danger">
+                                    ${{ salary.balance }}
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Payment Date
+                                </small>
+
+                                <h6 class="fw-bold mb-0">
+
+                                    {{ salary.payment_date|default:"-" }}
+
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Status
+                                </small>
+
+                                <h6 class="fw-bold mb-0">
+
+                                    {{ salary.get_status_display }}
+
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+
+                        {% if salary.notes %}
+
+                        <div class="col-12">
+
+                            <div class="border rounded p-3">
+
+                                <small class="text-muted">
+                                    Notes
+                                </small>
+
+                                <p class="mb-0">
+                                    {{ salary.notes }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-between mt-4">
+
+                        <a
+                            href="{% url 'salary_list' %}"
+                            class="btn btn-secondary">
+
+                            ← Back
+
+                        </a>
+
+
+                        <div class="d-flex gap-2">
+
+                            <a
+                                href="{% url 'salary_edit' salary.pk %}"
+                                class="btn btn-warning">
+
+                                ✏️ Edit
+
+                            </a>
+
+
+                            <a
+                                href="{% url 'salary_delete' salary.pk %}"
+                                class="btn btn-danger">
+
+                                🗑️ Delete
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Payment
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    {% if object %}
+
+                        <h2 class="fw-bold mb-1">
+                            ✏️ Edit Payment
+                        </h2>
+
+                        <p class="text-muted">
+                            Update student monthly payment
+                        </p>
+
+                    {% else %}
+
+                        <h2 class="fw-bold mb-1">
+                            ➕ Add Payment
+                        </h2>
+
+                        <p class="text-muted">
+                            Add a new monthly payment
+                        </p>
+
+                    {% endif %}
+
+
+                    <hr>
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <div class="row">
+
+                            <!-- Student -->
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Student
+                                </label>
+
+                                {{ form.student }}
+
+                            </div>
+
+
+                            <!-- Course -->
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Course
+                                </label>
+
+                                {{ form.course }}
+
+                            </div>
+
+
+                            <!-- Month -->
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Month
+                                </label>
+
+                                {{ form.month }}
+
+                            </div>
+
+
+                            <!-- Year -->
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Year
+                                </label>
+
+                                {{ form.year }}
+
+                            </div>
+
+
+                            <!-- Monthly Fee -->
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Monthly Fee
+                                </label>
+
+                                {{ form.monthly_fee }}
+
+                            </div>
+
+
+                            <!-- Amount Paid -->
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Amount Paid
+                                </label>
+
+                                {{ form.amount_paid }}
+
+                            </div>
+
+
+                            
+                            <!-- Payment Date -->
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Payment Date
+                                </label>
+
+                                {{ form.payment_date }}
+
+                            </div>
+
+
+                            <!-- Payment Method -->
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Payment Method
+                                </label>
+
+                                {{ form.payment_method }}
+
+                            </div>
+
+
+                            <!-- Note -->
+
+                            <div class="col-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Note
+                                </label>
+
+                                {{ form.note }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                                💾 Save Payment
+
+                            </button>
+
+
+                            <a
+                                href="{% url 'payment_list' %}"
+                                class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

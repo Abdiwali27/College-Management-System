@@ -1,0 +1,1276 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================================================== -->
+<!-- HEADER -->
+<!-- ===================================================== -->
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+    <div>
+        <h1 class="fw-bold mb-1">
+            Dashboard
+        </h1>
+
+        <p class="text-muted mb-0">
+            Welcome to College Management System
+        </p>
+    </div>
+
+    <div>
+
+        {% if request.user.profile.role == "ADMIN" %}
+
+            <span class="badge bg-danger fs-6 px-3 py-2 rounded-pill">
+                👑 Admin
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">
+                👤 {{ request.user.profile.get_role_display }}
+            </span>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CURRENT MONTH -->
+<!-- ===================================================== -->
+
+<div class="card border-0 shadow-sm mb-4 overflow-hidden">
+
+    <div class="card-body p-4">
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+
+            <div>
+
+                <div class="text-muted small mb-1">
+                    CURRENT PERIOD
+                </div>
+
+                <h5 class="fw-bold mb-0">
+                    📅 {{ current_month }} {{ current_year }}
+                </h5>
+
+            </div>
+
+            <span class="badge bg-primary px-3 py-2 rounded-pill">
+                Monthly Summary
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- QUICK ACTIONS -->
+<!-- ===================================================== -->
+
+{% if request.user.profile.students_add or request.user.profile.teachers_add or request.user.profile.courses_add or request.user.profile.payments_add or request.user.profile.salaries_add or request.user.profile.exams_add %}
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+
+            <div class="fs-4">
+                ⚡
+            </div>
+
+            <div>
+                <h5 class="fw-bold mb-0">
+                    Quick Actions
+                </h5>
+
+                <small class="text-muted">
+                    Quickly manage your college
+                </small>
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+            <!-- STUDENT -->
+
+            {% if request.user.profile.students_add %}
+
+            <a
+                href="{% url 'student_add' %}"
+                class="btn btn-primary px-3"
+            >
+                ➕ Add Student
+            </a>
+
+            {% endif %}
+
+
+            <!-- TEACHER -->
+
+            {% if request.user.profile.teachers_add %}
+
+            <a
+                href="{% url 'teacher_add' %}"
+                class="btn btn-success px-3"
+            >
+                ➕ Add Teacher
+            </a>
+
+            {% endif %}
+
+
+            <!-- COURSE -->
+
+            {% if request.user.profile.courses_add %}
+
+            <a
+                href="{% url 'course_add' %}"
+                class="btn btn-info text-white px-3"
+            >
+                ➕ Add Course
+            </a>
+
+            {% endif %}
+
+
+            <!-- PAYMENT -->
+
+            {% if request.user.profile.payments_add %}
+
+            <a
+                href="{% url 'payment_add' %}"
+                class="btn btn-warning px-3"
+            >
+                💳 Add Payment
+            </a>
+
+            {% endif %}
+
+
+            <!-- SALARY -->
+
+            {% if request.user.profile.salaries_add %}
+
+            <a
+                href="{% url 'salary_add' %}"
+                class="btn btn-secondary px-3"
+            >
+                💰 Add Salary
+            </a>
+
+            {% endif %}
+
+
+            <!-- EXAM -->
+
+            {% if request.user.profile.exams_add %}
+
+            <a
+                href="{% url 'exam_add' %}"
+                class="btn btn-danger px-3"
+            >
+                📝 Add Exam Result
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ===================================================== -->
+<!-- MAIN STATISTICS -->
+<!-- ===================================================== -->
+
+ <div class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-4 mb-4 justify-content-center">
+
+    <!-- ================================================= -->
+    <!-- STUDENTS -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.students_view %}
+
+    <div class="col">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+                        <p class="text-muted small mb-2">
+                            TOTAL STUDENTS
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ total_students|default:"0" }}
+                        </h2>
+                    </div>
+
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3 fs-4">
+                        👨‍🎓
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <a
+                    href="{% url 'student_list' %}"
+                    class="text-primary text-decoration-none fw-semibold"
+                >
+                    View Students →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- TEACHERS -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.teachers_view %}
+
+    <div class="col">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+                        <p class="text-muted small mb-2">
+                            TOTAL TEACHERS
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ total_teachers|default:"0" }}
+                        </h2>
+                    </div>
+
+                    <div class="rounded-circle bg-success bg-opacity-10 p-3 fs-4">
+                        👨‍🏫
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <a
+                    href="{% url 'teacher_list' %}"
+                    class="text-success text-decoration-none fw-semibold"
+                >
+                    View Teachers →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- COURSES -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.courses_view %}
+
+    <div class="col">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+                        <p class="text-muted small mb-2">
+                            TOTAL COURSES
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ total_courses|default:"0" }}
+                        </h2>
+                    </div>
+
+                    <div class="rounded-circle bg-info bg-opacity-10 p-3 fs-4">
+                        📚
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <a
+                    href="{% url 'course_list' %}"
+                    class="text-info text-decoration-none fw-semibold"
+                >
+                    View Courses →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- SALARY -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.salaries_view %}
+
+    <div class="col">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+                        <p class="text-muted small mb-2">
+                            TOTAL TEACHER SALARY
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            ${{ total_salary|default:"0" }}
+                        </h2>
+                    </div>
+
+                    <div class="rounded-circle bg-warning bg-opacity-10 p-3 fs-4">
+                        💰
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <span class="text-muted">
+                    All teacher salaries
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- EXAMS -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.exams_view %}
+
+    <div class="col">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+                        <p class="text-muted small mb-2">
+                            EXAM RESULTS
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ total_exams|default:"0" }}
+                        </h2>
+
+                        <!-- <small class="text-muted">
+                            Total exam results
+                        </small> -->
+                    </div>
+
+                    <div class="rounded-circle bg-danger bg-opacity-10 p-3 fs-4">
+                        📝
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <a
+                    href="{% url 'exam_list' %}"
+                    class="text-danger text-decoration-none fw-semibold"
+                >
+                    View Exams →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+ <!-- ===================================================== -->
+<!-- PAYMENT + SALARY CARDS -->
+<!-- ===================================================== -->
+
+<div class="row g-4 mb-4 justify-content-center">
+
+  {% if request.user.profile.payments_view %}
+
+  <!-- STUDENT PAYMENTS -->
+  <div class="col-md-3 col-xl-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between">
+
+          <div>
+            <p class="text-muted small mb-2">
+              STUDENT PAYMENTS
+            </p>
+
+            <h3 class="fw-bold text-success mb-1">
+              ${{ student_total_paid|default:"0" }}
+            </h3>
+
+            <small class="text-muted">
+              Paid in {{ current_month }}
+            </small>
+          </div>
+
+          <span class="fs-3">
+            💳
+          </span>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- STUDENT BALANCE -->
+  <div class="col-md-3 col-xl-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between">
+
+          <div>
+            <p class="text-muted small mb-2">
+              STUDENT BALANCE
+            </p>
+
+            <h3 class="fw-bold text-danger mb-1">
+              ${{ student_total_balance|default:"0" }}
+            </h3>
+
+            <small class="text-muted">
+              Outstanding fees
+            </small>
+          </div>
+
+          <span class="fs-3">
+            🚨
+          </span>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+
+
+  {% if request.user.profile.salaries_view %}
+
+  <!-- SALARY PAID -->
+  <div class="col-md-3 col-xl-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between">
+
+          <div>
+            <p class="text-muted small mb-2">
+              SALARY PAID
+            </p>
+
+            <h3 class="fw-bold text-success mb-1">
+              ${{ current_salary_paid|default:"0" }}
+            </h3>
+
+            <small class="text-muted">
+              Paid in {{ current_month }}
+            </small>
+          </div>
+
+          <span class="fs-3">
+            💰
+          </span>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SALARY BALANCE -->
+  <div class="col-md-3 col-xl-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between">
+
+          <div>
+            <p class="text-muted small mb-2">
+              SALARY BALANCE
+            </p>
+
+            <h3 class="fw-bold text-danger mb-1">
+              ${{ current_salary_balance|default:"0" }}
+            </h3>
+
+            <small class="text-muted">
+              Outstanding salaries
+            </small>
+          </div>
+
+          <span class="fs-3">
+            ⚠️
+          </span>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- TOTAL OUTSTANDING -->
+<!-- ===================================================== -->
+
+{% if request.user.profile.payments_view or request.user.profile.salaries_view %}
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-md">
+
+                <p class="text-muted small mb-1">
+                    TOTAL OUTSTANDING
+                </p>
+
+                <h2 class="fw-bold text-danger mb-1">
+                    ${{ total_outstanding|default:"0" }}
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Student balance + Teacher salary balance
+                </p>
+
+            </div>
+
+            <div class="col-md-auto">
+
+                <div
+                    class="rounded-circle bg-danger bg-opacity-10 p-4 fs-2"
+                >
+                    ⚠️
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ===================================================== -->
+<!-- FINANCIAL CHART -->
+<!-- ===================================================== -->
+
+{% if request.user.profile.payments_view or request.user.profile.salaries_view %}
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+                    💰 Monthly Financial Overview
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Student payments and teacher salaries
+                </p>
+
+            </div>
+
+            <span class="badge bg-primary rounded-pill px-3 py-2 mt-2 mt-md-0">
+                {{ current_month }} {{ current_year }}
+            </span>
+
+        </div>
+
+        <div style="height: 360px; position: relative;">
+
+            <canvas id="financialChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ===================================================== -->
+<!-- PAYMENT & SALARY OVERVIEW -->
+<!-- ===================================================== -->
+
+<div class="row g-4 mb-4">
+
+
+    <!-- ================================================= -->
+    <!-- STUDENT PAYMENT OVERVIEW -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.payments_view %}
+
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h5 class="fw-bold mb-1">
+                            💳 Student Payment Overview
+                        </h5>
+
+                        <small class="text-muted">
+                            {{ current_month }} {{ current_year }}
+                        </small>
+
+                    </div>
+
+                    <span class="badge bg-success rounded-pill">
+                        Payments
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+
+                <!-- PAID -->
+
+                <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                        Paid
+                    </span>
+
+                    <strong class="text-success">
+                        ${{ student_total_paid|default:"0" }}
+                    </strong>
+
+                </div>
+
+                <div class="progress mb-4" style="height: 10px;">
+
+                    <div
+                        id="studentPaidProgress"
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                    ></div>
+
+                </div>
+
+
+                <!-- BALANCE -->
+
+                <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                        Outstanding
+                    </span>
+
+                    <strong class="text-danger">
+                        ${{ student_total_balance|default:"0" }}
+                    </strong>
+
+                </div>
+
+                <div class="progress" style="height: 10px;">
+
+                    <div
+                        id="studentBalanceProgress"
+                        class="progress-bar bg-danger"
+                        role="progressbar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-footer bg-white border-0 p-4">
+
+                <a
+                    href="{% url 'payment_list' %}"
+                    class="btn btn-outline-primary"
+                >
+                    View Payments →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- TEACHER SALARY OVERVIEW -->
+    <!-- ================================================= -->
+
+    {% if request.user.profile.salaries_view %}
+
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h5 class="fw-bold mb-1">
+                            💰 Teacher Salary Overview
+                        </h5>
+
+                        <small class="text-muted">
+                            {{ current_month }} {{ current_year }}
+                        </small>
+
+                    </div>
+
+                    <span class="badge bg-warning text-dark rounded-pill">
+                        Salaries
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+
+                <!-- PAID -->
+
+                <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                        Paid
+                    </span>
+
+                    <strong class="text-success">
+                        ${{ current_salary_paid|default:"0" }}
+                    </strong>
+
+                </div>
+
+                <div class="progress mb-4" style="height: 10px;">
+
+                    <div
+                        id="salaryPaidProgress"
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                    ></div>
+
+                </div>
+
+
+                <!-- BALANCE -->
+
+                <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                        Outstanding
+                    </span>
+
+                    <strong class="text-danger">
+                        ${{ current_salary_balance|default:"0" }}
+                    </strong>
+
+                </div>
+
+                <div class="progress" style="height: 10px;">
+
+                    <div
+                        id="salaryBalanceProgress"
+                        class="progress-bar bg-danger"
+                        role="progressbar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-footer bg-white border-0 p-4">
+
+                <a
+                    href="{% url 'salary_list' %}"
+                    class="btn btn-outline-success"
+                >
+                    View Salaries →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- EXAM QUICK OVERVIEW -->
+<!-- ===================================================== -->
+
+{% if request.user.profile.exams_view %}
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+                    📝 Exam Performance
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Overview of student examination results
+                </p>
+
+            </div>
+
+            <a
+                href="{% url 'exam_list' %}"
+                class="btn btn-outline-danger"
+            >
+                View All Exams →
+            </a>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="row g-3">
+
+            <!-- TOTAL -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="bg-light rounded p-3 text-center">
+
+                    <div class="text-muted small">
+                        Total Exams
+                    </div>
+
+                    <h4 class="fw-bold mb-0">
+                        {{ total_exams|default:"0" }}
+                    </h4>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSED -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="bg-success bg-opacity-10 rounded p-3 text-center">
+
+                    <div class="text-success small">
+                        Passed
+                    </div>
+
+                    <h4 class="fw-bold text-success mb-0">
+                        {{ passed_exams|default:"0" }}
+                    </h4>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAILED -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="bg-danger bg-opacity-10 rounded p-3 text-center">
+
+                    <div class="text-danger small">
+                        Failed
+                    </div>
+
+                    <h4 class="fw-bold text-danger mb-0">
+                        {{ failed_exams|default:"0" }}
+                    </h4>
+
+                </div>
+
+            </div>
+
+
+            <!-- AVERAGE -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="bg-primary bg-opacity-10 rounded p-3 text-center">
+
+                    <div class="text-primary small">
+                        Average
+                    </div>
+
+                    <h4 class="fw-bold text-primary mb-0">
+                        {{ average_percentage|default:"0" }}%
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ===================================================== -->
+<!-- CHART.JS -->
+<!-- ===================================================== -->
+
+{% if request.user.profile.payments_view or request.user.profile.salaries_view %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================================
+       FINANCIAL VALUES
+    ===================================================== */
+
+    const studentPaid =
+        Number("{{ student_total_paid|default:0 }}") || 0;
+
+    const studentBalance =
+        Number("{{ student_total_balance|default:0 }}") || 0;
+
+    const salaryPaid =
+        Number("{{ current_salary_paid|default:0 }}") || 0;
+
+    const salaryBalance =
+        Number("{{ current_salary_balance|default:0 }}") || 0;
+
+
+    /* =====================================================
+       FINANCIAL CHART
+    ===================================================== */
+
+    const canvas =
+        document.getElementById("financialChart");
+
+    if (canvas && typeof Chart !== "undefined") {
+
+        new Chart(canvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Student Payments",
+                    "Teacher Salaries"
+                ],
+
+                datasets: [
+
+                    {
+                        label: "Paid",
+                        data: [
+                            studentPaid,
+                            salaryPaid
+                        ],
+                        backgroundColor: "#198754",
+                        borderRadius: 8
+                    },
+
+                    {
+                        label: "Outstanding",
+                        data: [
+                            studentBalance,
+                            salaryBalance
+                        ],
+                        backgroundColor: "#dc3545",
+                        borderRadius: 8
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        position: "top"
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: function (context) {
+
+                                return (
+                                    context.dataset.label +
+                                    ": $" +
+                                    Number(
+                                        context.raw
+                                    ).toLocaleString()
+                                );
+
+                            }
+
+                        }
+
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+
+                            callback: function (value) {
+
+                                return "$" +
+                                    Number(value)
+                                    .toLocaleString();
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    /* =====================================================
+       STUDENT PAYMENT PROGRESS
+    ===================================================== */
+
+    const studentTotal =
+        studentPaid + studentBalance;
+
+    const studentPaidPercent =
+        studentTotal > 0
+            ? (studentPaid / studentTotal) * 100
+            : 0;
+
+    const studentBalancePercent =
+        studentTotal > 0
+            ? (studentBalance / studentTotal) * 100
+            : 0;
+
+
+    const studentPaidProgress =
+        document.getElementById(
+            "studentPaidProgress"
+        );
+
+    const studentBalanceProgress =
+        document.getElementById(
+            "studentBalanceProgress"
+        );
+
+
+    if (studentPaidProgress) {
+
+        studentPaidProgress.style.width =
+            studentPaidPercent + "%";
+
+        studentPaidProgress.setAttribute(
+            "aria-valuenow",
+            studentPaidPercent
+        );
+
+    }
+
+
+    if (studentBalanceProgress) {
+
+        studentBalanceProgress.style.width =
+            studentBalancePercent + "%";
+
+        studentBalanceProgress.setAttribute(
+            "aria-valuenow",
+            studentBalancePercent
+        );
+
+    }
+
+
+    /* =====================================================
+       SALARY PROGRESS
+    ===================================================== */
+
+    const salaryTotal =
+        salaryPaid + salaryBalance;
+
+    const salaryPaidPercent =
+        salaryTotal > 0
+            ? (salaryPaid / salaryTotal) * 100
+            : 0;
+
+    const salaryBalancePercent =
+        salaryTotal > 0
+            ? (salaryBalance / salaryTotal) * 100
+            : 0;
+
+
+    const salaryPaidProgress =
+        document.getElementById(
+            "salaryPaidProgress"
+        );
+
+    const salaryBalanceProgress =
+        document.getElementById(
+            "salaryBalanceProgress"
+        );
+
+
+    if (salaryPaidProgress) {
+
+        salaryPaidProgress.style.width =
+            salaryPaidPercent + "%";
+
+        salaryPaidProgress.setAttribute(
+            "aria-valuenow",
+            salaryPaidPercent
+        );
+
+    }
+
+
+    if (salaryBalanceProgress) {
+
+        salaryBalanceProgress.style.width =
+            salaryBalancePercent + "%";
+
+        salaryBalanceProgress.setAttribute(
+            "aria-valuenow",
+            salaryBalancePercent
+        );
+
+    }
+
+});
+
+</script>
+
+{% endif %}
+
+{% endblock %}

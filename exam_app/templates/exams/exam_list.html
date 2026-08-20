@@ -1,0 +1,498 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Exam Results
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================== -->
+<!-- HEADER -->
+<!-- ============================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold mb-1">
+            📝 Exam Results
+        </h1>
+
+        <p class="text-muted mb-0">
+            Manage student exam results
+        </p>
+
+    </div>
+
+    <a
+        href="{% url 'exam_add' %}"
+        class="btn btn-success"
+    >
+        ➕ Add Exam Result
+    </a>
+
+</div>
+
+
+<!-- ============================== -->
+<!-- SEARCH & FILTER -->
+<!-- ============================== -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-3">
+
+                <!-- SEARCH STUDENT -->
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-semibold">
+                        Search Student
+                    </label>
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ request.GET.search }}"
+                        class="form-control"
+                        placeholder="Student name..."
+                    >
+
+                </div>
+
+
+                <!-- EXAM -->
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-semibold">
+                        Exam
+                    </label>
+
+                    <select
+                        name="exam"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            All Exams
+                        </option>
+
+                        {% for exam in exams %}
+
+                            <option
+                                value="{{ exam.id }}"
+                                {% if request.GET.exam == exam.id|stringformat:"s" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                {{ exam.name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- COURSE -->
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-semibold">
+                        Course
+                    </label>
+
+                    <select
+                        name="course"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            All Courses
+                        </option>
+
+                        {% for course in courses %}
+
+                            <option
+                                value="{{ course.id }}"
+                                {% if request.GET.course == course.id|stringformat:"s" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                {{ course }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- GRADE -->
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-semibold">
+                        Grade
+                    </label>
+
+                    <select
+                        name="grade"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            All Grades
+                        </option>
+
+                        <option
+                            value="A"
+                            {% if request.GET.grade == "A" %}
+                                selected
+                            {% endif %}
+                        >
+                            A
+                        </option>
+
+                        <option
+                            value="B"
+                            {% if request.GET.grade == "B" %}
+                                selected
+                            {% endif %}
+                        >
+                            B
+                        </option>
+
+                        <option
+                            value="C"
+                            {% if request.GET.grade == "C" %}
+                                selected
+                            {% endif %}
+                        >
+                            C
+                        </option>
+
+                        <option
+                            value="D"
+                            {% if request.GET.grade == "D" %}
+                                selected
+                            {% endif %}
+                        >
+                            D
+                        </option>
+
+                        <option
+                            value="F"
+                            {% if request.GET.grade == "F" %}
+                                selected
+                            {% endif %}
+                        >
+                            F
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="col-12">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        🔍 Search / Filter
+                    </button>
+
+                    <a
+                        href="{% url 'exam_list' %}"
+                        class="btn btn-outline-secondary"
+                    >
+                        🔄 Reset
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ============================== -->
+<!-- RESULTS TABLE -->
+<!-- ============================== -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Student</th>
+
+                        <th>Exam</th>
+
+                        <th>Course</th>
+
+                        <th>Exam Date</th>
+
+                        <th>Total Marks</th>
+
+                        <th>Marks Obtained</th>
+
+                        <th>Percentage</th>
+
+                        <th>Grade</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for result in results %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+
+                        <!-- STUDENT -->
+
+                        <td>
+
+                            <strong>
+                                {{ result.student.name }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- EXAM -->
+
+                        <td>
+
+                            <span class="badge bg-primary">
+
+                                {{ result.exam.name }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- COURSE -->
+
+                        <td>
+
+                            {{ result.exam.course }}
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            {{ result.exam.exam_date|date:"M d, Y" }}
+
+                        </td>
+
+
+                        <!-- TOTAL -->
+
+                        <td>
+
+                            {{ result.exam.total_marks }}
+
+                        </td>
+
+
+                        <!-- OBTAINED -->
+
+                        <td>
+
+                            <strong>
+                                {{ result.marks_obtained }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- PERCENTAGE -->
+
+                        <td>
+
+                            <strong class="text-primary">
+
+                                {{ result.percentage }}%
+
+                            </strong>
+
+                        </td>
+
+
+                        <!-- GRADE -->
+
+                        <td>
+
+                            {% if result.grade == "A" %}
+
+                                <span class="badge bg-success">
+                                    A
+                                </span>
+
+                            {% elif result.grade == "B" %}
+
+                                <span class="badge bg-primary">
+                                    B
+                                </span>
+
+                            {% elif result.grade == "C" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    C
+                                </span>
+
+                            {% elif result.grade == "D" %}
+
+                                <span class="badge bg-secondary">
+                                    D
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    F
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="d-flex gap-1">
+
+                                <a
+                                    href="{% url 'exam_detail' result.pk %}"
+                                    class="btn btn-sm btn-info text-white"
+                                    title="View"
+                                >
+                                    👁
+                                </a>
+
+
+                                <a
+                                    href="{% url 'exam_edit' result.pk %}"
+                                    class="btn btn-sm btn-warning"
+                                    title="Edit"
+                                >
+                                    ✏️
+                                </a>
+
+
+                                <a
+                                    href="{% url 'exam_delete' result.pk %}"
+                                    class="btn btn-sm btn-danger"
+                                    title="Delete"
+                                >
+                                    🗑
+                                </a>
+                                <a
+                                    href="{% url 'student_performance' result.student.pk %}"
+                                    class="btn btn-sm btn-primary"
+                                    title="Student Performance"
+                                    >
+                                        📊
+                                    </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="10"
+                            class="text-center py-5"
+                        >
+
+                            <div class="text-muted">
+
+                                <div class="fs-1 mb-2">
+                                    📝
+                                </div>
+
+                                <h5>
+                                    No Exam Results Found
+                                </h5>
+
+                                <p class="mb-3">
+                                    No student exam results match your search.
+                                </p>
+
+                                <a
+                                    href="{% url 'exam_add' %}"
+                                    class="btn btn-primary"
+                                >
+                                    ➕ Add Exam Result
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

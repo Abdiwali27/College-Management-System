@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Payment Report
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="fw-bold mb-1">
+            💳 Student Payment Report
+        </h2>
+
+        <p class="text-muted mb-0">
+            Student payment records
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'payment_report_pdf' %}"
+            class="btn btn-danger"
+        >
+            📄 PDF
+        </a>
+
+        <a
+            href="{% url 'payment_report_excel' %}"
+            class="btn btn-success"
+        >
+            📊 Excel
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Month</th>
+                        <th>Year</th>
+                        <th>Fee</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for payment in payments %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ payment.student.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ payment.course }}
+                        </td>
+
+                        <td>
+                            {{ payment.get_month_display }}
+                        </td>
+
+                        <td>
+                            {{ payment.year }}
+                        </td>
+
+                        <td>
+                            ${{ payment.monthly_fee }}
+                        </td>
+
+                        <td class="text-success fw-semibold">
+                            ${{ payment.amount_paid }}
+                        </td>
+
+                        <td>
+
+                            {% if payment.balance > 0 %}
+
+                                <span class="text-danger fw-bold">
+                                    ${{ payment.balance }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-success fw-bold">
+                                    $0
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if payment.status == "Paid" %}
+
+                                <span class="badge bg-success">
+                                    🟢 Paid
+                                </span>
+
+                            {% elif payment.status == "Partial" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    🟡 Partial
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    🔴 Unpaid
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="9"
+                            class="text-center py-5"
+                        >
+
+                            <div class="fs-1 mb-3">
+                                💳
+                            </div>
+
+                            <h5 class="fw-bold">
+                                No Payment Records
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                No student payments have been recorded.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
